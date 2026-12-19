@@ -103,9 +103,9 @@ The function should `return` _the first_ `<name>` (as a string) of the student w
 If no 100 scores are found, an empty string `""` should be returned.
 
 ```cpp
-perfect_score({"Nur", "Tony", "Fatima"}, {90, 80, 100});
+perfect_score({90, 80, 100}, {"Nur", "Tony", "Fatima"});
 // => "Fatima"
 
-perfect_score({"Nur", "Tony"}, {90, 80});
+perfect_score({90, 80}, {"Nur", "Tony"});
 // => ""
 ```
