@@ -65,7 +65,7 @@ TEST_CASE("age_in_uranus_years") {
     REQUIRE_THAT(age.on_uranus(), Catch::Matchers::WithinAbs(1.21, accuracy));
 }
 
-TEST_CASE("age_in_neptune_year") {
+TEST_CASE("age_in_neptune_years") {
     const space_age::space_age age(8210123456);
 
     REQUIRE_THAT(age.on_earth(), Catch::Matchers::WithinAbs(260.16, accuracy));
