@@ -94,6 +94,15 @@ TEST_CASE("quantities: no sauce", "[task_2]") {
     REQUIRE(amount.noodles == expNoodles);
 }
 
+TEST_CASE("quantities: empty layers", "[task_2]") {
+    std::vector<std::string> layers{};
+    int expNoodles{0};
+    double expSauce{0.0};
+    amount amount = quantities(layers);
+    REQUIRE(amount.sauce == expSauce);
+    REQUIRE(amount.noodles == expNoodles);
+}
+
 TEST_CASE("Adds secret vector ingredient", "[task_3]") {
     const std::vector<std::string> friendsList{"sauce", "noodles", "béchamel",
                                                "marjoram"};
