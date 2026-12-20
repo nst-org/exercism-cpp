@@ -36,6 +36,10 @@ Many coders still prefer using the unnamed namespace.
 
 This `is_pangram()` function starts by defining a string to hold the lowercased letters.
 The [`transform()`][transform] and [`tolower()`][tolower] functions are used to place the lowercased letters from the input phrase [`string_view`][stringview] into that `string`.
+
+Note that [`std::tolower`][tolower] from `<cctype>` has undefined behavior if passed a negative `char` value (for example, non-ASCII characters when `char` is signed), and passing `std::tolower` directly by address to `std::transform` is non-portable in modern C++.
+To avoid both issues, wrap it in a lambda that converts each character to `unsigned char` first, such as `[](unsigned char c) { return static_cast<char>(std::tolower(c)); }`.
+
 If the currently installed locale is not suitable for lowercasing English characters, then [`std::locale::classic()`][locale-classic] can be passed to the [`tolower()`][tolower-locale] function defined in [&lt;locale&gt;][locale], like so:
 
 ```cpp
